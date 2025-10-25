@@ -1,0 +1,55 @@
+name: pixie_habit
+description: "Pixie Habit - Your cute pixel art habit tracker with Pomodoro technique"
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Local Database
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # UI & Animations
+  lottie: ^3.1.2
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+
+  # Utilities
+  intl: ^0.19.0
+  shared_preferences: ^2.2.3
+  flutter_local_notifications: ^17.2.2
+
+  # Icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # Code Generation
+  riverpod_generator: ^2.4.3
+  build_runner: ^2.4.12
+  custom_lint: ^0.6.5
+  riverpod_lint: ^2.3.13
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/lottie/
+    - assets/images/
+    - assets/icons/
