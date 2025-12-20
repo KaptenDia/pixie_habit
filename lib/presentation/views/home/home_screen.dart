@@ -179,6 +179,9 @@ class HomeScreen extends ConsumerWidget {
                             title: 'Add New\nHabit',
                             icon: '✨',
                             color: AppColors.secondary,
+                            lottieAssets: themeState.isDarkMode
+                                ? lottieWhiteCatPheeping
+                                : lottieBlackCatPheeping,
                             onTap: () => context.push(AppRouter.habitAdd),
                           ),
                         ),
@@ -228,6 +231,9 @@ class HomeScreen extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: _EmptyState(
+                    lottieAssets: themeState.isDarkMode
+                        ? lottieWhiteCatPheeping
+                        : lottieBlackCatPheeping,
                     onAddHabit: () => context.push(AppRouter.habitAdd),
                   ),
                 ),
@@ -271,6 +277,7 @@ class _QuickActionCard extends StatelessWidget {
   final Color color;
   final Color textColor;
   final VoidCallback onTap;
+  final String? lottieAssets;
 
   const _QuickActionCard({
     required this.title,
@@ -278,6 +285,7 @@ class _QuickActionCard extends StatelessWidget {
     required this.color,
     required this.onTap,
     this.textColor = Colors.white,
+    this.lottieAssets,
   });
 
   @override
@@ -305,8 +313,10 @@ class _QuickActionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Lottie.asset(lottieNewSparkle,
-                width: double.infinity, height: 200, fit: BoxFit.scaleDown),
+            Lottie.asset(
+              lottieAssets ?? lottieClock,
+              height: 20,
+            ),
             const SizedBox(height: 12),
             Text(
               title,
@@ -381,8 +391,9 @@ class _HabitPreviewCard extends ConsumerWidget {
 /// Empty State Widget
 class _EmptyState extends StatelessWidget {
   final VoidCallback onAddHabit;
+  final String? lottieAssets;
 
-  const _EmptyState({required this.onAddHabit});
+  const _EmptyState({required this.onAddHabit, this.lottieAssets});
 
   @override
   Widget build(BuildContext context) {
@@ -390,7 +401,7 @@ class _EmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Lottie.asset(lottieEmptyStateGhost,
+          Lottie.asset(lottieAssets ?? lottieBlackCatPheeping,
               width: double.infinity, height: 200),
           Text(
             'No habits yet!',

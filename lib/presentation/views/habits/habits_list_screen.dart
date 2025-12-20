@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:pixie_habit/core/constants/app_assets.dart';
+import 'package:pixie_habit/presentation/viewmodels/theme_viewmodel.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/config/app_router.dart';
 import '../../viewmodels/habit_viewmodel.dart';
@@ -36,6 +37,7 @@ class _HabitsListScreenState extends ConsumerState<HabitsListScreen>
   @override
   Widget build(BuildContext context) {
     final habitState = ref.watch(habitListProvider);
+    final themeState = ref.watch(themeModeProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -48,7 +50,7 @@ class _HabitsListScreenState extends ConsumerState<HabitsListScreen>
               ref.read(habitListProvider.notifier).loadHabits();
             },
             child: Lottie.asset(
-              lottieRefresh,
+              lottieLoadingCat,
               width: 80,
               height: 80,
               repeat: false,
@@ -64,13 +66,16 @@ class _HabitsListScreenState extends ConsumerState<HabitsListScreen>
       body: habitState.isLoading
           ? Center(
               child: Lottie.asset(
-                lottieLoadingPacman,
+                lottieLoadingCat,
                 width: double.infinity,
                 height: 250,
               ),
             )
           : habitState.habits.isEmpty
-              ? _buildEmptyState(context)
+              ? _buildEmptyState(context,
+                  lottieAssets: themeState.isDarkMode
+                      ? lottieWhiteCatPheeping
+                      : lottieBlackCatPheeping)
               : RefreshIndicator(
                   onRefresh: () async {
                     await ref.read(habitListProvider.notifier).loadHabits();
@@ -149,14 +154,14 @@ class _HabitsListScreenState extends ConsumerState<HabitsListScreen>
     );
   }
 
-  Widget _buildEmptyState(BuildContext context) {
+  Widget _buildEmptyState(BuildContext context, {String? lottieAssets}) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Lottie.asset(lottieEmptyStateGhost,
+            Lottie.asset(lottieAssets ?? lottieBlackCatPheeping,
                 width: double.infinity, height: 200),
             Text(
               'No Habits Yet!',
@@ -210,9 +215,7 @@ class _HabitsListScreenState extends ConsumerState<HabitsListScreen>
                   .read(habitListProvider.notifier)
                   .deleteHabit(habit.id!);
               if (success && mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Habit deleted successfully')),
-                );
+                context.push(AppRouter.habitDeleted);
               }
             },
             child: const Text(

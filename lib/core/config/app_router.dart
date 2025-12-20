@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pixie_habit/presentation/views/habits/habit_deleted_screen.dart';
 import '../../presentation/views/home/home_screen.dart';
 import '../../presentation/views/habits/habits_list_screen.dart';
 import '../../presentation/views/habits/habit_form_screen.dart';
@@ -9,6 +10,7 @@ class AppRouter {
   static const String home = '/';
   static const String habitsList = '/habits';
   static const String habitAdd = '/habits/add';
+  static const String habitDeleted = '/habits/deleted';
   static const String habitEdit = '/habits/:id/edit';
   static const String pomodoro = '/pomodoro';
 
@@ -29,6 +31,11 @@ class AppRouter {
         path: habitAdd,
         name: 'habitAdd',
         builder: (context, state) => const HabitFormScreen(),
+      ),
+      GoRoute(
+        path: habitDeleted,
+        name: 'habitDeleted',
+        builder: (context, state) => const HabitDeletedScreen(),
       ),
       GoRoute(
         path: habitEdit,
